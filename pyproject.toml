@@ -8,7 +8,8 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "ruff>=0.15.11",
+    "pytest",
+    "ruff",
 ]
 
 [tool.ruff]
@@ -18,17 +19,20 @@ exclude = [
     ".git",
     ".venv",
     "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    "alembic",
 ]
 
 [tool.ruff.lint]
 select = [
-    "E",
-    "W",
-    "F",
-    "I",
-    "C",
-    "B",
-    "UP",
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "C",      # flake8-comprehensions
+    "B",      # flake8-bugbear
+    "UP",     # pyupgrade
 ]
 ignore = ["E501", "C901", "UP015"]
 
